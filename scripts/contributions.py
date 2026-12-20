@@ -12,7 +12,7 @@ from pathlib import Path
 
 USER = sys.argv[1] if len(sys.argv) > 1 else "shreyasvenadan"
 OUT = Path(__file__).resolve().parent.parent / "assets" / "contributions.svg"
-COLORS = ["#161b22", "#0e6630", "#1a8a3c", "#2fb950", "#56e06d"]
+COLORS = ["#123a5e", "#23789a", "#35a2b1", "#7fd0d8", "#d3f5f0"]
 STEP, CELL, LEFT, TOP = 17.6, 14, 35, 78
 SWIM, REGROW = 88, 95  # percent of the loop: last bite, squares back
 FONT = "ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace"
@@ -80,7 +80,7 @@ def draw(days, total):
 
     seconds = round(8 + len(meals) * 0.22)
     path = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in route)
-    labels = "".join(f'<text x="{x:.1f}" y="{TOP - 10}" fill="#8b949e" font-size="12">{m}</text>' for x, m in months)
+    labels = "".join(f'<text x="{x:.1f}" y="{TOP - 10}" fill="#8fc0cc" font-size="12">{m}</text>' for x, m in months)
     ink = 'stroke="#120d0a" stroke-width="3.5" stroke-linejoin="round"'
     stripes = "".join(
         f'<path d="{d}" stroke="#120d0a" stroke-width="11" fill="none"/><path d="{d}" stroke="#fffaf0" stroke-width="6" fill="none"/>'
@@ -97,9 +97,10 @@ def draw(days, total):
 @keyframes swim{{0%{{offset-distance:0%}}{SWIM}%,100%{{offset-distance:100%}}}}
 @keyframes wag{{from{{transform:scaleX(.7) rotate(-9deg)}}to{{transform:scaleX(1.1) rotate(9deg)}}}}
 {frames}</style>
+<linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0d2d52"/><stop offset="1" stop-color="#07162c"/></linearGradient>
 <clipPath id="card"><rect width="1000" height="{height}" rx="12"/></clipPath>
-<rect x=".5" y=".5" width="999" height="{height - 1}" rx="12" fill="#0d1117" stroke="#30363d"/>
-<g font-family="{FONT}"><text x="{LEFT}" y="36" font-size="16.5"><tspan fill="#ffa657">contributions</tspan><tspan fill="#e6edf3" dx="14">{total} in the last year</tspan></text>{labels}</g>
+<rect x=".5" y=".5" width="999" height="{height - 1}" rx="12" fill="url(#water)" stroke="#2b6a8f"/>
+<g font-family="{FONT}"><text x="{LEFT}" y="36" font-size="16.5"><tspan fill="#ffa066">contributions</tspan><tspan fill="#f4efe0" dx="14">{total} in the last year</tspan></text>{labels}</g>
 {squares}
 <g clip-path="url(#card)"><g class="fish"><g transform="scale(.62)"><path class="tail" d="M-32 0L-52 -16Q-46 0 -52 16Z" fill="#f47a2a" {ink}/><path d="M-10 -18Q0 -32 16 -18Z" fill="#f47a2a" {ink}/><ellipse rx="36" ry="20" fill="#f47a2a" {ink}/>{stripes}<circle cx="26" cy="-5" r="3.5" fill="#120d0a"/></g></g></g>
 </svg>
